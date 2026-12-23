@@ -1,6 +1,25 @@
 # Hermetiq
 
-We run [Buildbarn](https://github.com/buildbarn) for teams that build with Bazel. [Hermetiq Managed Builds](https://www.hermetiq.com/managed-buildbarn) handles the remote cache, scheduler, and workers in Hermetiq Cloud or on your own infrastructure.
+[Hermetiq](https://www.hermetiq.com) uses AI to help Bazel and Chromium teams diagnose and fix avoidable cache misses, build regressions, flaky tests, and build failures.
+
+## Build Intelligence
+
+[Build Intelligence](https://www.hermetiq.com/build-intelligence) works with your existing CI, remote cache, and execution provider. Connect Bazel build events or report Chromium builds from Siso.
+
+[Barn Owl](https://www.hermetiq.com/docs/barn-owl), Hermetiq’s AI build engineer, uses your build history, test results, and available action data to explain what changed.
+
+| You ask | Barn Owl investigates |
+| --- | --- |
+| Why did this action miss the cache? | Changes to inputs, commands, or execution environments between builds. |
+| Why did my build get slower? | Actions on the critical path and time spent in queues or execution. |
+| Is this test flaky? | Failures, passes, and retries across runs. |
+| Why did this build fail? | The failing action and its logs. |
+
+[Connect your coding agent through MCP](https://www.hermetiq.com/mcp-for-bazel) to investigate the problem alongside your code. With your permission, the agent can apply a targeted fix and rerun the affected build or tests to verify it.
+
+## Managed Builds
+
+[Managed Builds](https://www.hermetiq.com/managed-buildbarn) is an optional service for teams that want Hermetiq to run their remote cache and build workers. We operate [Buildbarn](https://github.com/buildbarn) in Hermetiq Cloud or on your infrastructure.
 
 ## Our contributions to Buildbarn
 
@@ -10,6 +29,4 @@ When `rules_python` creates a virtual environment at runtime, the interpreter at
 
 The Buildbarn maintainers merged this change on December 23, 2026. It was Hermetiq’s first upstream contribution to Buildbarn.
 
-## Running Buildbarn
-
-**Why did my action land on that worker?** [Follow five actions through the scheduler](https://github.com/Hermetiq/hermetiq-k8s/blob/main/docs/how-actions-reach-workers.md#9-one-build-five-actions) to see how Buildbarn chooses a worker pool and what to check when Bazel reports `No workers exist`.
+Our [guide to worker selection](https://github.com/Hermetiq/hermetiq-k8s/blob/main/docs/how-actions-reach-workers.md#9-one-build-five-actions) follows five actions through the Buildbarn scheduler and explains how to troubleshoot `No workers exist` errors.
